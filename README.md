@@ -5,11 +5,11 @@
 - `index.html`：全身
 - `hand.html`：手、手腕同前臂
 - `legs.html`：下肢 52 條肌肉同 16 個拉筋動作
-- `trunk.html`: 79 muscles of the trunk, neck, shoulder and upper arm, with 16 stretches. New pictures are CC BY-SA 4.0 (Z-Anatomy, BodyParts3D). Three small muscles were drawn from textbook descriptions and are not reviewed by an anatomist.
+- `trunk.html`：軀幹、頸、膊頭同上臂 79 條肌肉同 16 個拉筋動作（3 條細肌肉係按課本描述自己畫，未經解剖老師核對）
 - `img/`：圖（`b_` 開頭係全身，`l_` 係下肢拉筋，`m_` 係肌肉位置）
 - `source/body/`：全身姿勢、渲染、驗證同砌頁程式
 - `source/legs/`：下肢姿勢、量度、驗證同砌頁程式
-- `source/trunk/`: scripts for `trunk.html`. Edit text in `trunk_data.py`, then run `site_trunk.py`. `check_trunk.py` checks the poses (`bad` must fail).
+- `source/trunk/`：軀幹姿勢、量度、驗證同砌頁程式（改文字用 `trunk_data.py`，再行 `site_trunk.py`）
 - `source/hand/`：手部程式
 
 驗證：`source/body/check_body.py` 由輸出嘅 3D 模型度返關節角度、手部接觸同肌肉長度，結果喺 `check_ok.txt`。加 `bad` 會特登將全部姿勢換成企直，應該要報錯，結果喺 `check_bad.txt`。
