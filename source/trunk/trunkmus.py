@@ -1,0 +1,28 @@
+# key: (regex, proximal seg, distal seg, mode). seg 'C','T','L' = that whole spine region
+LM={
+'lcol':('longus colli','T','C','path'),'lcap':('longus capitis','C','H','path'),'rant':('rectus anterior capitis','C1','H','line'),'rlat':('rectus lateralis capitis','C1','H','line'),
+'sca':('scalenus anterior','T1','C','line'),'scm_':('scalenus medius','T1','C','line'),'scp':('scalenus posterior','T2','C','line'),'scmd':('sternocleidomastoid','T5','H','line'),
+'dig':('digastric','H','H','path'),'styh':('stylohyoid','H','H','path'),'mylo':('mylohyoid','H','H','path'),'geni':('geniohyoid','H','H','path'),'sthy':('sternohyoid','T5','C','path'),'omo':('omohyoid','scap.R','C','path'),'stth':('sternothyroid','T5','C','path'),'thhy':('thyrohyoid','C','C','path'),
+'trap':('(descending|ascending|transverse) part of .*trapezius','clav.R','C','path'),'lat':('latissimus','pelvis','uarm.R','path'),'rmaj':('rhomboid major','T','scap.R','line'),'rmin':('rhomboid minor','C','scap.R','line'),'lev':('levator scapulae','scap.R','C','line'),'spi':('serratus posterior inferior','L','T','line'),'sps':('serratus posterior superior','C','T','line'),
+'rpma':('rectus posterior major','C2','H','line'),'rpmi':('rectus posterior minor','C1','H','line'),'osup':('obliquus superior','C1','H','line'),'oinf':('obliquus inferior','C2','C1','line'),
+'icl':('iliocostalis lumborum','pelvis','T','path'),'ict':('iliocostalis thoracis','T','T','path'),'icc':('iliocostalis (colli|cervicis)','T','C','path'),'lot':('longissimus thoracis','pelvis','T','path'),'loc':('longissimus (colli|cervicis)','T','C','path'),'loca':('longissimus capitis','T','H','path'),
+'spt':('^(right )?spinalis thoracis','L','T','path'),'spc':('^(right )?spinalis colli','T','C','path'),'spca':('^(right )?spinalis capitis','T','H','path'),'splca':('splenius capitis','T','H','path'),'splco':('splenius (colli|cervicis)','T','C','path'),
+'mul':('multifidus','pelvis','C','path'),'set':('semispinalis thoracis','T','C','path'),'sec':('semispinalis (colli|cervicis)','T','C','path'),'seca':('semispinalis capitis','T','H','path'),'rot':('rotatores','T','T','path'),
+'isc':('interspinales colli','T','C','path'),'ist':('interspinales thoracis','T','T','path'),'isl':('interspinales lumborum','pelvis','L','path'),'itc':('cervical intertransv','C','C','path'),'itt':('thoracic intertransv','T','T','path'),'itl':('intertransversarii lumborum','L','L','path'),
+'pmaj':('pectoralis major|(sternocostal|clavicular|abdominal) .*pectoralis major','T5','uarm.R','fan'),'pmin':('pectoralis minor','T','scap.R','line'),'subc':('subclavius','T1','clav.R','line'),'sera':('serratus anterior','T','scap.R','line'),'lec':('levatores (longi|breves) costarum','T','T',None),'exi':('external intercostal','T','T',None),'ini':('(?<!r)internal intercostal|right internal intercostal','T','T',None),'inn':('innermost intercostal','T','T',None),'trt':('transversus thoracis','T','T',None),'dia':('diaphragm','T','L',None),
+'rabd':('rectus abdominis','pelvis','T','path'),'pyr':('pyramidalis','pelvis','T','path'),'eo':('external .*oblique','pelvis','T','path'),'io':('internal .*oblique','pelvis','T','path'),'tra':('transversus abdominis','pelvis','T',None),'crem':('cremaster','pelvis','pelvis',None),'ql':('quadratus lumborum','pelvis','T','path'),
+'del':('part of .*deltoid','clav.R','uarm.R','part'),'sup':('supraspinatus','scap.R','uarm.R','line'),'inf':('infraspinatus','scap.R','uarm.R','line'),'tmin':('teres minor','scap.R','uarm.R','line'),'subs':('subscapularis','scap.R','uarm.R','line'),'tmaj':('teres major','scap.R','uarm.R','line'),
+'bic':('biceps brachii','scap.R','radius.R','path'),'cora':('coracobrachialis','scap.R','uarm.R','line'),'brac':('brachialis','uarm.R','larm.R','line'),'tric':('(long|lateral|medial) head of .*triceps','scap.R','larm.R','path'),'acub':('articularis cubiti','uarm.R','larm.R','path'),'anc':('anconeus','uarm.R','larm.R','line')}
+import re
+def ids(PN,mus,rx):
+    o=[]
+    for i in mus:
+        l=PN[i]['name'].lower()
+        if re.search('bursa|sheath|retinac|septum|left|aponeur|fascia',l) or l.endswith('.l') or l=='iliocostalis colli muscle' or not re.search(rx,l):continue
+        if rx=='brachialis' and 'coraco' in l:continue
+        o.append(i)
+    return o
+REC=dict(lcol='neckext',lcap='neckext',rant='neckext',rlat='neckside',sca='scal',scm_='scal',scp='neckside',scmd='scal',dig='neckext',styh='neckext',mylo='neckext',geni='neckext',sthy='neckext',omo='neckext',stth='neckext',thhy='neckext',
+trap='neckside',lat='sidebend',rmaj='twist',rmin='twist',lev='levsc',spi='sidebend',sps='twist',rpma='chin',rpmi='chin',osup='chin',oinf='neckrot',icl='sidebend',ict='sidebend',icc='neckside',lot='child',loc='levsc',loca='levsc',spt='child',spc='neckfwd',spca='neckfwd',splca='levsc',splco='levsc',mul='child',set='child',sec='neckfwd',seca='neckfwd',rot='child',isc='neckfwd',ist='child',isl='child',itc='neckside',itt='sidebend',itl='sidebend',
+pmaj='pec',pmin='bic',subc=None,sera='bic',lec=None,exi='sidebend',ini='sidebend',inn='sidebend',trt=None,dia=None,rabd='cobra',pyr='cobra',eo='cobra',io='cobra',tra=None,crem=None,ql='sidebend',**{'del':'cross'},sup='hbb',inf='cross',tmin='cross',subs='pec',tmaj='child',bic='bic',cora='bic',brac=None,tric='tri',acub=None,anc=None)
+STR4=dict(neckside='itc scp icc trap',neckfwd='seca sec spc spca isc',neckrot='oinf',levsc='lev splca splco loca loc',scal='sca scm_ scmd',neckext='sthy omo stth thhy dig mylo',chin='rpma rpmi osup',twist='rmaj rmin sps',pec='pmaj subs',cross='del inf tmin',sidebend='lat ql icl ict eo',tri='tric',bic='pmin bic cora',hbb='sup',child='lot spt mul tmaj',cobra='rabd eo io pyr')
