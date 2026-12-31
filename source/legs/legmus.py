@@ -1,0 +1,18 @@
+# key: (regex on model names, proximal segment, distal segment, how to measure)
+LM={
+'iliacus':('iliacus','pelvis','thigh','path'),'psoasmaj':('psoas major','L','thigh','path'),
+'gmax':('gluteus maximus','pelvis','thigh','path'),'gmed':('gluteus medius','pelvis','thigh','line'),'gmin':('gluteus minimus','pelvis','thigh','line'),'tfl':('tensor fasciae latae','pelvis','shank','line'),
+'piri':('piriformis','pelvis','thigh','line'),'sgem':('superior gemellus','pelvis','thigh','line'),'igem':('inferior gemellus','pelvis','thigh','line'),'obi':('obturator internus','pelvis','thigh','path'),'obe':('obturator externus','pelvis','thigh','line'),'qf':('quadratus femoris','pelvis','thigh','line'),
+'sart':('sartorius','pelvis','shank','path'),'rf':('rectus femoris','pelvis','patella','path'),'vl':('vastus lateralis','thigh','patella','path'),'vi':('vastus intermedius','thigh','patella','path'),'vm':('vastus medialis','thigh','patella','path'),
+'pect':('pectineus','pelvis','thigh','line'),'al':('adductor longus','pelvis','thigh','line'),'ab':('adductor brevis','pelvis','thigh','line'),'am':('adductor (magnus|minimus)','pelvis','thigh','line'),'grac':('gracilis','pelvis','shank','line'),
+'bf':('long head of .*biceps femoris','pelvis','shank','line'),'bfs':('short head of .*biceps femoris','thigh','shank','line'),'st':('semitendinosus','pelvis','shank','line'),'sm':('semimembranosus','pelvis','shank','line'),
+'ta':('tibialis anterior','shank','foot','path'),'edl':('extensor digitorum longus','shank','toes','path'),'ehl':('extensor hallucis longus','shank','toes','path'),'ft':('fibularis tertius','shank','foot','path'),
+'fl':('fibularis longus','shank','foot','path'),'fb':('fibularis brevis','shank','foot','path'),'gas':('gastrocnemius','thigh','foot','heel'),'sol':('soleus','shank','foot','heel'),'plant':('plantaris','thigh','foot','path'),'pop':('popliteus','thigh','shank','line'),
+'tp':('tibialis posterior','shank','foot','path'),'fdl':('flexor digitorum longus','shank','toes','path'),'fhl':('flexor hallucis longus','shank','toes','path'),
+'ehb':('extensor hallucis brevis','foot','toes','path'),'edb':('extensor digitorum brevis','foot','toes','path'),'abh':('abductor hallucis','foot','toes','path'),'fhb':('flexor hallucis brevis','foot','toes','path'),'adh':('adductor hallucis','foot','toes','path'),
+'adm':('abductor digiti minimi of (.*)foot','foot','toes','path'),'fdm':('flexor digiti minimi.* of (.*)foot','foot','toes','path'),'fdb':('flexor digitorum brevis','foot','toes','path'),'qp':('quadratus plantae|flexor accessorius','foot','toes','path'),
+'lum':('lumbrical.* of (.*)foot','foot','toes','path'),'di':('dorsal inteross.* of (.*)foot','foot','toes','path'),'pi':('plantar inteross','foot','toes','path')}
+import re
+def ids(PN,mus,rx):return [i for i in mus if re.search(rx,re.sub(r'\bright |\bleft ','',PN[i]['name'].lower())) and 'right' in PN[i]['name'].lower() and not re.search('bursa|sheath|retinac|septum',PN[i]['name'].lower())]
+
+REC={'iliacus':'lunge','psoasmaj':'lunge','gmax':'kneechest','gmed':'fig4','gmin':'fig4','tfl':'itb','piri':'addx','sgem':'addx','igem':'hipir','obi':'hipir','obe':'sidelunge','qf':'kneechest','sart':'lunge','rf':'quad','vl':'quad','vi':'quad','vm':'quad','pect':'butterfly','al':'butterfly','ab':'butterfly','am':'butterfly','grac':'sidelunge','bf':'ham','bfs':'ham','st':'ham','sm':'ham','ta':'shin','edl':'shin','ehl':'shin','ft':'shin','fl':'invert','fb':'invert','gas':'calf','sol':'calfbent','plant':'calf','pop':'calf','tp':'calfbent','fdl':'calftoe','fhl':'calftoe','ehb':'shin','edb':'shin','abh':'plantar','fhb':'plantar','adh':'plantar','adm':'plantar','fdm':'plantar','fdb':'plantar','qp':'plantar','lum':'plantar','di':None,'pi':None}
