@@ -80,6 +80,7 @@ H=f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="
 <div id="map" class="maps body"><figure class="map"><div>{im("b_map_s","身體前面")}{pins("F")}</div><figcaption>前面</figcaption></figure><figure class="map"><div>{im("b_mapb_s","身體後面")}{pins("B")}</div><figcaption>後面</figcaption></figure></div>
 <ul class="list">{nav}</ul>
 <a class="handlink" href="trunk.html"><strong>軀幹、頸同上臂 79 條肌肉</strong>頸、背、胸、肚同膊頭，逐條睇位置、作用同拉法</a>
+<a class="handlink" href="forearm.html"><strong>前臂同手 30 條肌肉</strong>由手踭到手指，逐條睇位置、作用同拉法</a>
 <a class="handlink" href="legs.html"><strong>下肢 52 條肌肉</strong>由髖到腳趾，逐條睇位置、作用同拉法</a>
 <div class="stop"><h2>先睇呢度</h2><p>以下情況唔好自己拉，即刻求醫：</p><ul><li>胸口痛，或者痛去手臂、下巴。</li><li>兩隻腳都麻或者冇力，下體附近麻，大小便有變。</li><li>跌親或者撞親之後好痛、變形，或者企唔到。</li><li>關節又紅又熱又腫，或者痛兼發燒。</li><li>手腳突然冇力或者冇感覺。</li></ul><p>自己處理 2 星期都冇好轉、越嚟越痛，或者有麻痺，就去見 GP。</p></div>
 <p><strong>拉幾大力先啱？</strong>有輕微拉感就夠，慢慢呼吸，唔好彈。唔好痛過 3/10，做完 30 分鐘內應該退返。第二朝痛咗，就減少次數或者停。</p>
@@ -88,4 +89,5 @@ H=f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="
 open('/tmp/gsite/index.html','w').write(H)
 h=open('/tmp/site/index.html').read()
 if 'index.html">返去全身' not in h:h=h.replace('<header>','<header><p><a href="index.html">返去全身</a></p>',1)
+if 'forearm.html' not in h:h=h.replace('<div class="stop">','<p id="handfore"><a href="forearm.html">前臂同手 30 條肌肉：逐條睇位置、作用同拉法</a></p><div class="stop">',1)
 open('/tmp/gsite/hand.html','w').write(h)
