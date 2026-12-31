@@ -79,6 +79,7 @@ H=f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="
 <header><h1>邊度痛，點樣拉</h1><p>撳返你痛嗰個位。每個位置都有動作圖、肌肉圖、次數，同埋要避開嘅動作。圖用右邊做例子，左邊痛就反轉做。</p></header><main>
 <div id="map" class="maps body"><figure class="map"><div>{im("b_map_s","身體前面")}{pins("F")}</div><figcaption>前面</figcaption></figure><figure class="map"><div>{im("b_mapb_s","身體後面")}{pins("B")}</div><figcaption>後面</figcaption></figure></div>
 <ul class="list">{nav}</ul>
+<a class="handlink" href="tendons.html"><strong>14 條肌腱：拉定練？</strong>跟腱、網球肘、媽媽手等，逐條睇應該拉筋定係練力</a>
 <a class="handlink" href="head.html"><strong>頭面、耳、脷同喉嚨 69 條肌肉</strong>逐條睇位置同作用，寫明邊啲有得拉、邊啲冇</a>
 <a class="handlink" href="trunk.html"><strong>軀幹、頸同上臂 79 條肌肉</strong>頸、背、胸、肚同膊頭，逐條睇位置、作用同拉法</a>
 <a class="handlink" href="forearm.html"><strong>前臂同手 30 條肌肉</strong>由手踭到手指，逐條睇位置、作用同拉法</a>
