@@ -1,0 +1,90 @@
+import sys;sys.path[:0]=['/tmp/b','/tmp/sc']
+from poses import *
+import bpy
+from mathutils import Vector
+CV=np.array([[1,0,0],[0,0,-1],[0,1,0]],float)
+bw=lambda v:np.asarray(v)@CV.T
+def mat(c,r=.5,sss=0):
+    m=bpy.data.materials.new('m');m.use_nodes=True;p=m.node_tree.nodes['Principled BSDF'];p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=r;p.inputs['Subsurface Weight'].default_value=sss;p.inputs['Subsurface Radius'].default_value=(.01,.004,.002);return m
+def add(nm,v,f,mt,sub=0,uv=None):
+    me=bpy.data.meshes.new(nm);me.from_pydata(bw(v).tolist(),[],[list(map(int,x)) for x in f]);me.materials.append(mt)
+    if uv:
+        l=me.uv_layers.new(name='UVMap')
+        for i,t in enumerate(uv):l.data[i].uv=t
+    for p in me.polygons:p.use_smooth=True
+    o=bpy.data.objects.new(nm,me);bpy.context.collection.objects.link(o)
+    if sub:s=o.modifiers.new('s','SUBSURF');s.levels=s.render_levels=sub
+    return o
+def box(lo,hi,c,al=1):
+    x0,y0,z0=lo;x1,y1,z1=hi;v=[(x,y,z) for x in(x0,x1) for y in(y0,y1) for z in(z0,z1)];f=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
+    o=add('box',v,f,mat(c,.9))
+    o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=al
+    for p in o.data.polygons:p.use_smooth=False
+    return o
+def skinmat():
+    m=bpy.data.materials.new('skin');m.use_nodes=True;nt=m.node_tree;p=nt.nodes['Principled BSDF'];im=nt.nodes.new('ShaderNodeTexImage');im.image=bpy.data.images.load('/tmp/tex/skin.jpg');at=nt.nodes.new('ShaderNodeVertexColor');at.layer_name='tint';mx=nt.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';nt.links.new(im.outputs['Color'],mx.inputs[0]);nt.links.new(at.outputs['Color'],mx.inputs[1]);nt.links.new(mx.outputs[0],p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value=.5;p.inputs['Subsurface Weight'].default_value=.15;p.inputs['Subsurface Radius'].default_value=(.012,.004,.002);return m
+def tint(o,rest,m):
+    """even out the texture: legs are redder than the trunk in the source image"""
+    from PIL import Image
+    im=np.asarray(Image.open('/tmp/tex/skin.jpg').convert('RGB'))/255.;im=np.where(im<=.04045,im/12.92,((im+.055)/1.055)**2.4);h,w=im.shape[:2]
+    y={}
+    for f in F:
+        for a,t in f:y[a]=t
+    def mean(q):
+        c=[im[min(h-1,int((1-VT[y[a]][1])*h)),min(w-1,int(VT[y[a]][0]*w))] for a in y if q(m.V[a])];return np.median(c,0)
+    tr=mean(lambda v:abs(v[0])<.13 and .1<v[1]<.45);lg=mean(lambda v:v[1]<-.2 and v[1]>-.7);g=tr/lg;t=np.clip((.02-rest[:,1])/.12,0,1)*np.clip((rest[:,1]+.80)/.10,.35,1)
+    c=np.ones((len(rest),4));c[:,:3]=1+(g-1)*t[:,None];A_=o.data.color_attributes.new('tint','FLOAT_COLOR','POINT');A_.data.foreach_set('color',c.ravel())
+def compact(v,f):
+    u=sorted({a for x in f for a in x});r={a:i for i,a in enumerate(u)};return v[u],[[r[a] for a in x] for x in f]
+CUR={'kneechest':dict(L=(45,40,20),R=(45,40,20)),'fig4':dict(L=(40,45,20),R=(40,45,20)),'ham':dict(L=(40,45,20),R=(40,45,20)),'quad':dict(R=(50,60,30),L=(3,3,2)),'plantar':dict(R=(35,40,25),L=(35,30,15)),'cross':dict(L=(35,45,25)),'twist':dict(L=(15,15,8),R=(15,15,8)),'lunge':dict(L=(25,20,10),R=(25,20,10)),'calf':dict(L=(0,0,0),R=(0,0,0)),'calfbent':dict(L=(0,0,0),R=(0,0,0)),'pec':dict(R=(2,2,2))}
+CAM={ # direction, target offset from pelvis (m), height of view, aspect
+'map':((0,0,1),(0,-.03,0),1.85,.62),'mapb':((0,0,-1),(0,-.03,0),1.85,.62),
+'neckside':((.1,.05,1),(0,.50,0),.78,1.05),'neckfwd':((-1,.05,.25),(0,.48,.05),.78,1.05),'twist':((-.35,.12,1),(0,.27,.1),1.12,1.0),'pec':((.35,.1,1),(0,.33,0),1.12,1.05),'cross':((.0,.1,1),(0,.38,.1),.95,1.1),
+'kneechest':((-1,.28,.25),(0,.12,-.08),1.0,1.75),'fig4':((.85,.5,.35),(-.02,.14,-.10),1.1,1.5),'ham':((-1,.22,.2),(0,.28,-.05),1.25,1.35),'lunge':((-1,.12,.25),(0,.06,.0),1.62,.95),'quad':((-1,.08,.15),(0,-.05,.1),1.85,.72),
+'calf':((-1,.08,.12),(0,-.05,.06),1.85,.8),'calfbent':((-1,.08,.12),(0,-.05,.12),1.85,.8),'plantar':((-.45,.35,1),(-.02,.12,.28),1.0,1.1)}
+CAMA={ # anatomy uses its own view when the muscle sits behind
+'twist':((-.15,.1,-1),(0,.27,0),1.0,1.0),'cross':((-.75,.12,-.8),(0,.38,0),.85,1.1),'fig4':((-.25,-1,.35),(-.03,.05,-.02),.72,1.1),'lunge':((-.55,.12,1),(0,.0,0),1.3,.85),'plantar':((.9,-.25,.55),(.08,.10,.42),.5,1.1),'quad':((-.8,.05,.7),(0,-.22,0),1.35,.7),'pec':((.1,.05,1),(-.08,.36,0),.9,1.05)}
+HIDE={'twist':'trapezius|scapula$x','cross':'trapezius','fig4':'right gluteus maximus|right biceps|long head of right biceps','neckside':'platysma','lunge':'external oblique|internal oblique|transversus abd|right sartorius|rectus abd'}
+FD={}
+def hlset(k,m):
+    N={i:PN[i]['name'].lower() for i in m.mus};pat={
+ 'neckside':'descending part of right trap|right levator scap|right scalenus|right sternocleido','neckfwd':'descending part of .*trap|splenius|semispinalis c|levator scap','twist':'rhomboid','pec':'right pectoralis','cross':'spinal part of right deltoid|right infraspinatus|right teres minor|right rhomboid',
+ 'kneechest':'right gluteus maximus|iliocostalis lumb|longissimus thoracis','fig4':'right piriformis|right gluteus (medius|minimus)|right gemellus|right obturator internus','ham':'right (semiten|semimem)|right biceps femoris|short head of right biceps f','lunge':'right psoas|right iliacus|right rectus femoris','quad':'right rectus femoris|right vastus','calf':'right gastrocn|right soleus|right calcaneal','calfbent':'right soleus|right calcaneal','plantar':'right flexor digitorum brevis|right abductor hallucis|of right flexor hallucis brevis|right flexor accessorius|long plantar|lumbrical of right foot'}.get(k)
+    return {i for i,l in N.items() if pat and re.search(pat,l)}
+def main(k,mode,h,sm):
+    bpy.ops.wm.read_factory_settings(use_empty=True);key=k;pk='map' if k=='mapb' else k
+    m=(Skin if mode=='s' else Anat)();build(pk,m);d,off,vh,asp=CAM[k] if mode=='s' else CAMA.get(k,CAM[k]);hd=HIDE.get(k)
+    ground=[]
+    if mode=='s':
+        V=m.verts(CUR.get(pk));FV=[f for i,f in enumerate(F) if i not in m.hide];fv,ff=compact(V,[[a for a,_ in f] for f in FV]);ob=add('skin',fv,ff,skinmat(),1,[VT[t] for f in FV for _,t in f]);tint(ob,compact(m.V,[[a for a,_ in f] for f in FV])[0],m);o=add('shorts',m.shortv(V),m.shorts,mat((.06,.10,.17),.85));sm_=o.modifiers.new('d','DISPLACE');sm_.strength=.007;sm_.mid_level=0;s2=o.modifiers.new('t','SOLIDIFY');s2.thickness=.004
+        lo=fv[:,1].min();mz=fv[:,2].max();allv=fv;np.savez(f'/tmp/rb/{k}_s.npz',V=V)
+    else:
+        hs=hlset(pk,m);M={0:mat((.42,.12,.10),.45,.05),1:mat((.05,.35,.80),.4,.05),2:mat((.80,.73,.58),.5)};acc=[]
+        for i in list(m.bones)+m.mus:
+            if hd and i in m.mus and re.search(hd,PN[i]['name'].lower()):continue
+            v=m.verts(i);acc.append(v);add(i,v,m.F[i],M[2 if i in m.bones else 1 if i in hs else 0])
+        allv=np.concatenate(acc);lo=allv[:,1].min();mz=allv[:,2].max()
+    G=(.62,.65,.69)
+    if (mode=='s' or pk not in('kneechest','fig4','ham','lunge')) and pk in('kneechest','fig4','ham','lunge','calf','calfbent','quad') :box((-.55,lo-.03,-1.15),(.55,lo,1.0),G)
+    if mode=='s' and pk in('kneechest','fig4','ham'):
+        hv=fv[(np.abs(fv[:,0])<.09)&(fv[:,2]<m.pos['shoulder.R'][2]-.09)];z0=hv[:,2].min();hy=hv[:,1].min()+.012
+        o=box((-.19,lo,z0-.03),(.19,hy,z0+.21),(.93,.94,.95));b_=o.modifiers.new('b','BEVEL');b_.width=min(.03,(hy-lo)*.45);b_.segments=6
+    if pk in('calf','calfbent') or pk=='quad' and mode=='s':box((-.45,lo,mz-.004),(.45,lo+1.75,mz+.035),(.72,.75,.78))
+    GL=[]
+    if pk=='pec' and mode=='s':
+        e=m.pos['elbow.R'];w=m.pos['wrist.R'];z=max(e[2],w[2])+.045;box((e[0]-.06,-1.0,z),(e[0]+.07,1.05,z+.10),(.60,.68,.76),.4)
+    if mode=='s' and pk in('neckside','neckfwd','twist','plantar'):
+        hp=m.pos['hip.R'][1]-(.10 if mode=='s' else .095);box((-.24,hp-.05,-.2),(.24,hp,.24),(.62,.65,.69))
+    print(k,mode,'miss %.3f'%m.miss)
+    res=(int(h*asp),h);sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=sm;sc.cycles.use_denoising=True;sc.render.film_transparent=True;sc.render.resolution_x,sc.render.resolution_y=res;sc.view_settings.view_transform='Standard'
+    d=n(np.array(d,float));tg=np.array(off)*(1.0);tg=tg if mode=='s' else tg*1.03;vh=vh if mode=='s' else vh*1.03
+    cam=bw(tg+d*6);c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(co);sc.camera=co;c.type='ORTHO';c.ortho_scale=vh*max(1,asp);c.clip_end=50;T=Vector(bw(tg));co.location=cam;co.rotation_euler=(T-Vector(cam)).to_track_quat('-Z','Y').to_euler()
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(1,1,1,1);b.inputs[1].default_value=.45
+    cv=(Vector(cam)-T).normalized();r=Vector((0,0,1)).cross(cv).normalized();u=cv.cross(r)
+    for q,e,a in((cv*.7-r*.8+u*.9,2.3,.25),(cv*.6+r+u*.1,.7,.6),(-cv+u*.6,.9,.4)):
+        l=bpy.data.lights.new('s','SUN');l.energy=e;l.angle=a;o=bpy.data.objects.new('s',l);bpy.context.collection.objects.link(o);o.rotation_euler=(-q).to_track_quat('-Z','Y').to_euler()
+    sc.render.filepath=f'/tmp/rb/{k}_{mode}.png';sc.render.image_settings.color_mode='RGBA';bpy.ops.render.render(write_still=True)
+if __name__=='__main__':
+    for a in sys.argv[3:]:
+        k,md=a.split(':');main(k,md,int(sys.argv[1]),int(sys.argv[2]))

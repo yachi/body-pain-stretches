@@ -1,0 +1,28 @@
+PASS glide straight: skin finger joints vs target (0, 0, 0), worst error deg 0.5
+PASS glide straight: anatomy finger joints = same target, worst error deg 0.0
+FAIL glide hook: skin finger joints vs target (0, 90, 60), worst error deg 90.7
+PASS glide hook: anatomy finger joints = same target, worst error deg 0.0
+PASS glide fist: skin finger joints vs target (80, 95, 60), worst error deg 2.2
+PASS glide fist: anatomy finger joints = same target, worst error deg 0.0
+PASS glide table: skin finger joints vs target (85, 0, 0), worst error deg 0.7
+PASS glide table: anatomy finger joints = same target, worst error deg 0.0
+PASS glide sfist: skin finger joints vs target (85, 95, 0), worst error deg 2.5
+PASS glide sfist: anatomy finger joints = same target, worst error deg 0.0
+FAIL opp2: thumb pad to finger tip gap (mm) 70.4
+FAIL opp5: thumb pad to finger tip gap (mm) 119.8
+PASS fist: fingertips reach the palm (mm) [11.  2.  3.  1.]
+PASS sfist: fingertips reach the palm (mm) [11.  8.  6.  5.]
+FAIL ext: wrist bent palm-ward 60 deg 60.0
+PASS ext: helper hand touches (mm) 3.1
+PASS ext: penetration <4 mm 0
+FAIL ext: helper is on the BACK of the hand [-52.  60. -11.]
+FAIL ext: ECRB gets longer (mm) -6.0
+FAIL ext: ECRL gets longer (mm) -3.9
+FAIL ext: ECU gets longer (mm) -6.6
+PASS ext: wrist flexor FCR does not get longer (mm) -14.9
+PASS AVOID pose for thumb-side wrist: tilting to little-finger side lengthens APL (mm) 16.0
+PASS AVOID pose for thumb-side wrist: tilting to little-finger side lengthens EPB (mm) 15.0
+FAIL L: thumb metacarpal opens away from index (deg closed -> open) (32, 32)
+PASS C: thumb sits in front of the palm (mm) 72
+PASS right hand: thumb radial, palmar [ 0.77  0.65 -0.44]
+9 FAILED
