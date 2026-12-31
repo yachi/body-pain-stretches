@@ -7,11 +7,14 @@
 - `legs.html`：下肢 52 條肌肉同 16 個拉筋動作
 - `trunk.html`：軀幹、頸、膊頭同上臂 79 條肌肉同 16 個拉筋動作（3 條細肌肉係按課本描述自己畫，未經解剖老師核對）
 - `forearm.html`：前臂同手 30 條肌肉同 9 個動作
+- `head.html`：頭面、耳、脷同喉嚨 69 條肌肉同 5 個動作
+- `pelvis.html`：盆底 10 條肌肉同放鬆方法
 - `img/`：圖（`b_` 開頭係全身，`l_` 係下肢拉筋，`m_` 係肌肉位置）
 - `source/body/`：全身姿勢、渲染、驗證同砌頁程式
 - `source/legs/`：下肢姿勢、量度、驗證同砌頁程式
 - `source/trunk/`：軀幹姿勢、量度、驗證同砌頁程式（改文字用 `trunk_data.py`，再行 `site_trunk.py`）
 - `source/forearm/`：前臂同手姿勢、量度、驗證同砌頁程式（改文字用 `fore_data.py`，再行 `site_fore.py`）
+- `source/head/`：頭面同盆底位置圖、下巴量度（`jaw.py bad` 一定要報錯）同砌頁程式（改文字用 `head_data.py`，再行 `site_head.py`）
 - `source/hand/`：手部程式
 
 驗證：`source/body/check_body.py` 由輸出嘅 3D 模型度返關節角度、手部接觸同肌肉長度，結果喺 `check_ok.txt`。加 `bad` 會特登將全部姿勢換成企直，應該要報錯，結果喺 `check_bad.txt`。
