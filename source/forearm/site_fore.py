@@ -32,7 +32,7 @@ C=re.search(r'<footer>.*?</footer>',open('/tmp/site/index.html').read(),re.S)[0]
 foot=f'''<footer><p>呢頁係一般資料，唔係診斷。人體同肌肉圖係電腦模型，唔係真人相。</p><p>肌肉名同編號跟 Terminologia Anatomica 第 2 版（TA2）。起點、終點同作用係一般解剖學知識，「模型拉長」係電腦模型同放鬆伸直嘅手比較，唔係真人量度，只可以用嚟睇方向。手嘅動作用 BodyParts3D 模型量度。</p>
 <p>肌肉同骨骼圖：改自 <a href="https://www.z-anatomy.com/">Z-Anatomy</a> 同 BodyParts3D（© The Database Center for Life Science，CC BY 4.0）。本頁嘅圖以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW">CC BY-SA 4.0</a> 發佈，轉用要註明出處同用返同一個授權。人體外形：MakeHuman（CC0）。</p></footer>'''
 H=f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>前臂同手 30 條肌肉</title><meta name="description" content="前臂同手 30 條肌肉，逐條睇位置、作用同拉筋方法。"><link rel="icon" href="data:,"><style>{CSS}</style></head><body>
-<header><p><a href="index.html">返去全身</a> · <a href="hand.html">手部痛位</a></p><h1>前臂同手 30 條肌肉</h1><p>由手踭到手指，左右當一條計。每條都有起點、終點同作用，29 條有位置圖，拉得到嘅會連去 9 個動作。圖用右手做例子。</p></header><main>
+<header><p><a href="index.html">返去全身</a> · <a href="hand.html">手部痛位</a></p><h1>前臂同手 30 條肌肉</h1><p>由手踭到手指，左右當一條計。每條都有起點、終點同作用，每條都有位置圖，拉得到嘅會連去 9 個動作。圖用右手做例子。</p></header><main>
 <ul class="jump" id="list">{"".join(f'<li><a href="#g{n}">{g[0]}（{len(g[1])}）</a></li>' for n,g in enumerate(G))}<li><a href="#st">9 個動作</a></li></ul>
 <div class="stop"><h2>先睇呢度</h2><p>以下情況唔好自己拉，要求醫：</p><ul><li>跌親或者撞親之後痛、變形，或者郁唔到，要即刻求醫。</li><li>關節又紅又熱又腫，兼發燒，要即刻求醫。</li><li>隻手突然冇力或者冇感覺，要即刻求醫。</li><li>一直麻痺，或者拇指根啲肌肉變薄，要盡快見醫生。</li></ul><p>有輕微拉感就夠，唔好彈，唔好痛過 3/10。</p></div>
 {"".join(f'<h2 class="part" id="g{n}">{g[0]}</h2><div class="mus">{"".join(map(mc,g[1]))}</div>' for n,g in enumerate(G))}

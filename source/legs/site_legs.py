@@ -23,7 +23,7 @@ def st(s):
 <p class="no"><strong>小心：</strong>{no}</p><p><strong>主要拉：</strong>{tgt}</p>{"<p class=src>出處："+"、".join(link(x) for x in src)+"</p>" if src else ""}<p class="top"><a href="#list">返去肌肉名單</a></p></section>'''
 def mc(m):
     k,zh,en,no,o,i,a,s,note=m;fig=f'<div class="loc">{im("m_"+k,zh+"嘅位置")}</div>' if k else '<div class="loc none">圖待補</div>'
-    v=R[k].get(s) if k and s else None
+    v=R.get(k,{}).get(s) if k and s else None
     q=''
     if s:q=f'<dt>拉法</dt><dd><a href="#s-{s}">{NM[s]}</a>'+(f'<span class="pc">模型拉長約 {v:.0f}%</span>' if v is not None and v>=1.5 else '<span class="pc">方向啱，但模型量到嘅變化好細</span>' if v is not None else '')+'</dd>'
     return f'<article class="mu" id="m{no}">{fig}<h3>{zh}</h3><p class="en"><span lang="en">{en}</span> · TA2 {no}</p><dl><dt>起點</dt><dd>{o}</dd><dt>終點</dt><dd>{i}</dd><dt>作用</dt><dd>{a}</dd>{q}</dl>{f"<p class=note>{note}</p>" if note else ""}</article>'
@@ -32,7 +32,7 @@ C=re.search(r'<footer>.*?</footer>',open('/tmp/site/index.html').read(),re.S)[0]
 foot=f'''<footer><p>呢頁係一般資料，唔係診斷。人體同肌肉圖係電腦模型，唔係真人相。</p><p>肌肉名同編號跟 Terminologia Anatomica 第 2 版（TA2）。起點、終點同作用係一般解剖學知識，髖部作用可以睇 {link("neu")}。「模型拉長」係電腦模型同企直時比較，唔係真人量度，只可以用嚟睇方向。</p>
 <p>肌肉同骨骼圖：改自 <a href="https://www.z-anatomy.com/">Z-Anatomy</a> 同 BodyParts3D（© The Database Center for Life Science，CC BY 4.0）。本頁嘅圖以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW">CC BY-SA 4.0</a> 發佈，轉用要註明出處同用返同一個授權。人體外形：MakeHuman（CC0）。</p></footer>'''
 H=f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下肢 52 條肌肉同拉法</title><meta name="description" content="由髖到腳趾 52 條肌肉，逐條睇位置、作用同拉筋方法。"><link rel="icon" href="data:,"><style>{CSS}</style></head><body>
-<header><p><a href="index.html">返去全身</a></p><h1>下肢 52 條肌肉同拉法</h1><p>由髖到腳趾，左右當一條計。每條都有起點、終點同作用，50 條有位置圖，拉得到嘅會連去 16 個拉筋動作。圖用右腳做例子。</p></header><main>
+<header><p><a href="index.html">返去全身</a></p><h1>下肢 52 條肌肉同拉法</h1><p>由髖到腳趾，左右當一條計。每條都有起點、終點同作用，每條都有位置圖，拉得到嘅會連去 16 個拉筋動作。圖用右腳做例子。</p></header><main>
 <ul class="jump" id="list">{"".join(f'<li><a href="#g{n}">{g[0]}（{len(g[1])}）</a></li>' for n,g in enumerate(G))}<li><a href="#st">16 個拉筋動作</a></li></ul>
 <div class="stop"><h2>先睇呢度</h2><p>以下情況唔好自己拉，要求醫：</p><ul><li>一邊小腿突然又腫又熱又痛，可能係血塊，要即刻求醫。</li><li>兩隻腳都麻或者冇力，下體附近麻，大小便有變，要即刻求醫。</li><li>跌親之後企唔到，或者聽到「啪」一聲之後踮唔到腳，要即刻求醫。</li></ul><p>有輕微拉感就夠，唔好彈，唔好痛過 3/10。</p></div>
 {"".join(f'<h2 class="part" id="g{n}">{g[0]}</h2><div class="mus">{"".join(map(mc,g[1]))}</div>' for n,g in enumerate(G))}

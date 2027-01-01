@@ -18,7 +18,7 @@ def st(s,G):
     return f'''<section id="s-{k}"><h2>{t}</h2><div class="ex"><figure class="an one">{im(i,c)}<figcaption>{c}</figcaption></figure><ol>{"".join(f"<li>{x}</li>" for x in steps)}</ol><p class="dose">{dose}</p></div>{ex}
 <p class="no"><strong>小心：</strong>{no}</p><p><strong>主要對象：</strong>{tgt}</p>{f"<p class=note>{note}</p>" if note else ""}<p class=src>出處：{"、".join(link(x) for x in src)}</p><p class="top"><a href="#list">返去肌肉名單</a></p></section>'''
 def mc(m):
-    k,zh,en,no,o,i,a,s,note=m;fig=f'<div class="loc">{im("n_"+k,zh+"嘅位置")}</div>' if k else '<div class="loc none">圖待補</div>'
+    k,zh,en,no,o,i,a,s,note=m;fig=f'<div class="loc">{im(("n_h_" if k in("tra","io","pyr","spc") else "n_")+k,zh+"嘅位置")}</div>' if k else '<div class="loc none">圖待補</div>'
     if s=='neck':q='<a href="trunk.html#s-neckext">抬高下巴</a>'
     elif s:
         v=R[k]['side' if s=='side' else 'open'] if s in('jaw','side') else None
@@ -43,5 +43,5 @@ def page(fn,title,desc,intro,G,ST,red,extra):
     open('/tmp/gsite/'+fn,'w').write(H);print(fn,len(H))
 page('head.html','頭面、耳、脷同喉嚨 69 條肌肉','頭面、眼、耳、脷同喉嚨 69 條肌肉，逐條睇位置、作用同有冇拉法。','左右當一條計，每條都有位置圖、起點、終點同作用。好多細肌肉根本冇得拉，頁面會直接寫「冇」。',HEAD,STH,
 '<p>以下情況要即刻求醫：</p><ul><li>突然一邊面跌低、手腳冇力，或者講嘢唔清楚。</li><li>突然睇嘢重影，或者一邊眼皮跌低。</li><li>突然吞唔到嘢，或者呼吸有困難。</li><li>下巴撞親之後變形，或者卡住合唔埋。</li></ul><p>咬嘢時太陽穴痛，兼頭痛或者視力變差，都要即日見醫生。</p>','「模型拉長」係電腦模型將下巴張開約 37 毫米，或者移向右約 1 厘米，再同合埋個口比較，唔係真人量度。')
-page('pelvis.html','盆底 10 條肌肉','盆底同會陰 10 條肌肉，逐條睇位置、作用同放鬆方法。','左右當一條計，7 條有位置圖，另外 3 條待補。盆底肌肉唔可以好似小腿咁直接拉，主要靠呼吸放鬆。',PEL,STP,
+page('pelvis.html','盆底 10 條肌肉','盆底同會陰 10 條肌肉，逐條睇位置、作用同放鬆方法。','左右當一條計，每條都有位置圖。盆底肌肉唔可以好似小腿咁直接拉，主要靠呼吸放鬆。',PEL,STP,
 '<p>以下情況要即刻求醫：</p><ul><li>會陰或者大髀內側突然麻痺。</li><li>突然排唔到尿，或者忍唔住大小便。</li><li>腰痛兼兩隻腳冇力。</li></ul><p>有血尿、發燒或者持續盆腔痛，要盡快見醫生。</p>','')

@@ -21,4 +21,4 @@ for g in HEAD+PEL:
         if m[0]:
             W=Image.new('RGBA',(840,560),'white')
             for j in(0,1):W.alpha_composite(Image.open(f'/tmp/rb/loc_{m[0]}_{j}.png').convert('RGBA'),(j*420,0))
-            sv(W.convert('RGB'),'n_'+m[0],600)
+            sv(W.convert('RGB'),('n_h_' if m[0] in('tra','io','pyr','spc') else 'n_')+m[0],600)
