@@ -10,7 +10,6 @@
 - `head.html`：頭面、耳、脷同喉嚨 69 條肌肉同 5 個動作
 - `pelvis.html`：盆底 10 條肌肉同放鬆方法
 - `tendons.html`：14 條肌腱，寫明應該拉筋定係練力
-- `fascia.html`: 24 塊筋膜同 10 條筋膜線（文字喺 `source/fascia/fascia_data.py`）
 - `img/`：圖（`b_` 開頭係全身，`l_` 係下肢拉筋，`m_` 係肌肉位置）
 - `source/body/`：全身姿勢、渲染、驗證同砌頁程式
 - `source/legs/`：下肢姿勢、量度、驗證同砌頁程式
